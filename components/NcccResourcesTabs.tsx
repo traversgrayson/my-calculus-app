@@ -1,15 +1,36 @@
 'use client'
 
 import { useState } from 'react'
-import WarmUpFlashcards, { type FlashcardTopic } from './WarmUpFlashcards'
+import WarmUpFlashcards from './WarmUpFlashcards'
+import type { FlashcardTopic } from './WarmUpFlashcardData'
 
 type ResourceTab = 'lessons' | 'warm-ups'
 
 const printableWarmUps = [
-  { title: 'TST Place Values', fileName: 'tst-place-values.pdf' },
-  { title: 'TST Math Warm-Up #3', fileName: 'tst-math-warm-up-3.pdf' },
-  { title: 'TST Math Warm-Up #2', fileName: 'tst-math-warm-up-2.pdf' },
-  { title: 'Fraction Skills', fileName: 'fraction-skills.pdf' },
+  {
+    title: 'Fractions/Decimals/Percents Warm-Up #1: Place Values',
+    fileName: 'tst-place-values.pdf',
+    downloadName: 'fractions-decimals-percents-warm-up-1-place-values.pdf',
+    tags: ['Fractions/Decimals/Percents'],
+  },
+  {
+    title: 'Fractions/Decimals/Percents Warm-Up #2',
+    fileName: 'tst-math-warm-up-2.pdf',
+    downloadName: 'fractions-decimals-percents-warm-up-2.pdf',
+    tags: ['Fractions/Decimals/Percents'],
+  },
+  {
+    title: 'Fractions/Decimals/Percents Warm-Up #3',
+    fileName: 'tst-math-warm-up-3.pdf',
+    downloadName: 'fractions-decimals-percents-warm-up-3.pdf',
+    tags: ['Fractions/Decimals/Percents'],
+  },
+  {
+    title: 'Fractions Warm-Up #1: Fraction Skills',
+    fileName: 'fraction-skills.pdf',
+    downloadName: 'fractions-warm-up-1-fraction-skills.pdf',
+    tags: ['Fractions', 'Multiplication & Division'],
+  },
 ]
 
 export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
@@ -123,6 +144,19 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                         {resource.title}
                       </h3>
+                      <ul
+                        aria-label={`${resource.title} subjects`}
+                        className="flex flex-wrap gap-2"
+                      >
+                        {resource.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
                       <div className="flex gap-4">
                         <a
                           href={href}
@@ -134,7 +168,7 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                         </a>
                         <a
                           href={href}
-                          download
+                          download={resource.downloadName}
                           className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                         >
                           Download
