@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import WarmUpFlashcards, { type FlashcardTopic } from './WarmUpFlashcards'
 
 type ResourceTab = 'lessons' | 'warm-ups'
 
@@ -13,6 +14,7 @@ const printableWarmUps = [
 
 export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
   const [activeTab, setActiveTab] = useState<ResourceTab>('lessons')
+  const [selectedFlashcardTopic, setSelectedFlashcardTopic] = useState<FlashcardTopic | null>(null)
 
   return (
     <div className="pt-6">
@@ -76,42 +78,75 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         hidden={activeTab !== 'warm-ups'}
         className="py-8"
       >
-        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-          Printable Warm-Ups
-        </h2>
-        <ul className="mt-4 divide-y divide-gray-200 dark:divide-gray-700">
-          {printableWarmUps.map((resource) => {
-            const href = `${basePath}/static/resources/${resource.fileName}`
-
-            return (
-              <li
-                key={resource.fileName}
-                className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
+        {selectedFlashcardTopic ? (
+          <WarmUpFlashcards
+            topic={selectedFlashcardTopic}
+            onBack={() => setSelectedFlashcardTopic(null)}
+          />
+        ) : (
+          <>
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+              Warm-Up Flashcards
+            </h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-400">
+              Choose a topic to practice, or browse the printable warm-ups below.
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setSelectedFlashcardTopic('fractions')}
+                className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
               >
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                  {resource.title}
-                </h3>
-                <div className="flex gap-4">
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
-                  >
-                    Open
-                  </a>
-                  <a
-                    href={href}
-                    download
-                    className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
-                  >
-                    Download
-                  </a>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+                Fractions, Decimals, Percents
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedFlashcardTopic('multiplication')}
+                className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
+              >
+                Multiplication and Long Division
+              </button>
+            </div>
+            <div className="mt-10 border-t border-gray-200 pt-8 dark:border-gray-700">
+              <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+                Printable Warm-Ups
+              </h2>
+              <ul className="mt-4 divide-y divide-gray-200 dark:divide-gray-700">
+                {printableWarmUps.map((resource) => {
+                  const href = `${basePath}/static/resources/${resource.fileName}`
+
+                  return (
+                    <li
+                      key={resource.fileName}
+                      className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                        {resource.title}
+                      </h3>
+                      <div className="flex gap-4">
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+                        >
+                          Open
+                        </a>
+                        <a
+                          href={href}
+                          download
+                          className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+                        >
+                          Download
+                        </a>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </>
+        )}
       </section>
     </div>
   )
