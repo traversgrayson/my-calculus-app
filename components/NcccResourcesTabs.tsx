@@ -28,9 +28,9 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
           aria-selected={activeTab === 'lessons'}
           aria-controls="nccc-lessons-panel"
           onClick={() => setActiveTab('lessons')}
-          className={`rounded-t-md px-4 py-2 font-medium focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none ${
+          className={`focus-visible:ring-primary-500 rounded-t-md px-4 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none ${
             activeTab === 'lessons'
-              ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400'
+              ? 'border-primary-500 text-primary-600 dark:text-primary-400 border-b-2'
               : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
           }`}
         >
@@ -43,9 +43,9 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
           aria-selected={activeTab === 'warm-ups'}
           aria-controls="nccc-warm-ups-panel"
           onClick={() => setActiveTab('warm-ups')}
-          className={`rounded-t-md px-4 py-2 font-medium focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none ${
+          className={`focus-visible:ring-primary-500 rounded-t-md px-4 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none ${
             activeTab === 'warm-ups'
-              ? 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400'
+              ? 'border-primary-500 text-primary-600 dark:text-primary-400 border-b-2'
               : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
           }`}
         >
@@ -96,14 +96,14 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+                    className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                   >
                     Open
                   </a>
                   <a
                     href={href}
                     download
-                    className="font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+                    className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                   >
                     Download
                   </a>
