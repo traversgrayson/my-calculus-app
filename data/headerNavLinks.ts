@@ -12,8 +12,9 @@ const headerNavLinks: HeaderNavLink[] = [
     href: '/nccc-resources',
     title: 'NCCC Resources',
     children: [
-      { href: '/nccc-resources/lessons', title: 'Lessons' },
-      { href: '/nccc-resources/math-warm-ups', title: 'Math Warm-Ups' },
+      { href: '/nccc-resources/#lessons', title: 'Lessons' },
+      { href: '/nccc-resources/#warm-ups', title: 'Warm-Ups' },
+      { href: '/nccc-resources/#assignments', title: 'Assignments' },
     ],
   },
   { href: '/newtons-method', title: "Newton's Method" },
