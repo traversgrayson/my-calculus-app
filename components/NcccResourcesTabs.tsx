@@ -6,7 +6,23 @@ import type { FlashcardTopic } from './WarmUpFlashcardData'
 
 type ResourceTab = 'lessons' | 'warm-ups'
 
-const printableWarmUps = [
+type Resource = {
+  title: string
+  fileName: string
+  downloadName: string
+  tags: string[]
+}
+
+const lessons: Resource[] = [
+  {
+    title: 'Fraction Skills Lesson',
+    fileName: 'fraction-skills.pdf',
+    downloadName: 'fraction-skills-lesson.pdf',
+    tags: ['Fractions', 'Multiplication & Division'],
+  },
+]
+
+const printableWarmUps: Resource[] = [
   {
     title: 'Fractions/Decimals/Percents Warm-Up #1: Place Values',
     fileName: 'tst-place-values.pdf',
@@ -25,13 +41,55 @@ const printableWarmUps = [
     downloadName: 'fractions-decimals-percents-warm-up-3.pdf',
     tags: ['Fractions/Decimals/Percents'],
   },
-  {
-    title: 'Fractions Warm-Up #1: Fraction Skills',
-    fileName: 'fraction-skills.pdf',
-    downloadName: 'fractions-warm-up-1-fraction-skills.pdf',
-    tags: ['Fractions', 'Multiplication & Division'],
-  },
 ]
+
+function ResourceList({ resources, basePath }: { resources: Resource[]; basePath: string }) {
+  return (
+    <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+      {resources.map((resource) => {
+        const href = `${basePath}/static/resources/${resource.fileName}`
+
+        return (
+          <li
+            key={resource.fileName}
+            className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+              {resource.title}
+            </h3>
+            <ul aria-label={`${resource.title} subjects`} className="flex flex-wrap gap-2">
+              {resource.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+            <div className="flex gap-4">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+              >
+                Open
+              </a>
+              <a
+                href={href}
+                download={resource.downloadName}
+                className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+              >
+                Download
+              </a>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 
 export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
   const [activeTab, setActiveTab] = useState<ResourceTab>('lessons')
@@ -88,8 +146,11 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
           Lessons
         </h2>
         <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Lesson resources will be added here as they become available.
+          Explore lessons and printable materials for building math skills.
         </p>
+        <div className="mt-4">
+          <ResourceList resources={lessons} basePath={basePath} />
+        </div>
       </section>
       <section
         id="nccc-warm-ups-panel"
@@ -132,52 +193,9 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
               <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
                 Printable Warm-Ups
               </h2>
-              <ul className="mt-4 divide-y divide-gray-200 dark:divide-gray-700">
-                {printableWarmUps.map((resource) => {
-                  const href = `${basePath}/static/resources/${resource.fileName}`
-
-                  return (
-                    <li
-                      key={resource.fileName}
-                      className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
-                    >
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                        {resource.title}
-                      </h3>
-                      <ul
-                        aria-label={`${resource.title} subjects`}
-                        className="flex flex-wrap gap-2"
-                      >
-                        {resource.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex gap-4">
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
-                        >
-                          Open
-                        </a>
-                        <a
-                          href={href}
-                          download={resource.downloadName}
-                          className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
-                        >
-                          Download
-                        </a>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ul>
+              <div className="mt-4">
+                <ResourceList resources={printableWarmUps} basePath={basePath} />
+              </div>
             </div>
           </>
         )}
