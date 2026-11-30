@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
+import Link from '@/components/Link'
 
 const tabs = [
   { id: 'lessons', label: 'Lessons' },
@@ -10,6 +11,11 @@ const tabs = [
 ]
 
 const warmUpOptions = ['Fractions, Decimals, Percents', 'Multiplication & Division', 'Pre-Algebra']
+
+const warmUpPdfs = [
+  { title: 'TST Place Values', href: '/static/nccc-resources/tst-place-values.pdf' },
+  { title: 'TST Math Warm-Up #3', href: '/static/nccc-resources/tst-math-warm-up-3.pdf' },
+]
 
 export default function NCCCResourcesTabs() {
   const [activeTab, setActiveTab] = useState(tabs[0].id)
@@ -49,7 +55,7 @@ export default function NCCCResourcesTabs() {
   }
 
   return (
-    <div className="pt-6">
+    <div className="pt-8">
       <div
         role="tablist"
         aria-label="NCCC resource categories"
@@ -94,18 +100,54 @@ export default function NCCCResourcesTabs() {
             <p className="text-gray-500 dark:text-gray-400">Lesson resources will be added here.</p>
           )}
           {tab.id === 'warm-ups' && (
-            <ul className="grid gap-4 sm:grid-cols-2">
-              {warmUpOptions.map((option) => (
-                <li
-                  key={option}
-                  className="rounded-md border border-gray-200 p-5 dark:border-gray-700"
-                >
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                    {option}
-                  </h2>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {warmUpOptions.map((option) => (
+                  <li
+                    key={option}
+                    className="rounded-md border border-gray-200 p-5 dark:border-gray-700"
+                  >
+                    <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                      {option}
+                    </h2>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 border-t border-gray-200 pt-6 dark:border-gray-700">
+                <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-gray-100">
+                  Printable Warm-Ups
+                </h2>
+                <ul className="space-y-4">
+                  {warmUpPdfs.map((pdf) => (
+                    <li
+                      key={pdf.href}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-gray-200 p-4 dark:border-gray-700"
+                    >
+                      <span className="font-medium text-gray-900 dark:text-gray-100">
+                        {pdf.title}
+                      </span>
+                      <div className="flex gap-4">
+                        <Link
+                          href={pdf.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        >
+                          Open PDF
+                        </Link>
+                        <Link
+                          href={pdf.href}
+                          download
+                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        >
+                          Download
+                        </Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
           )}
           {tab.id === 'assignments' && (
             <p className="text-gray-500 dark:text-gray-400">
