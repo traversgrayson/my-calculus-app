@@ -22,7 +22,7 @@ type FlashcardDeck = {
 
 export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
   fractions: {
-    title: 'Fractions, Decimals & Percents Warm-Up Flashcards',
+    title: 'Fractions, Decimals, Percents',
     sets: [
       [
         { question: 'Write 3/4 as a decimal and a percent.', answer: '0.75 and 75%' },
@@ -186,7 +186,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   multiplication: {
-    title: 'Multiplication & Long Division Warm-Up Flashcards',
+    title: 'Multiplication and Long Division',
     sets: [
       [
         { question: '24 × 13 = ?', answer: '312' },
@@ -296,7 +296,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-level-3': {
-    title: 'WorkKeys Applied Math Level 3 Practice Flashcards',
+    title: 'WorkKeys Math - Level 3',
     sets: [
       [
         { question: 'Write 3/8 as a decimal.', answer: '0.375' },
@@ -320,7 +320,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-level-4': {
-    title: 'WorkKeys Applied Math Level 4 Practice Flashcards',
+    title: 'WorkKeys Math - Level 4',
     sets: [
       [
         { question: 'Find the average of 12, 15, and 18.', answer: '15' },
@@ -348,7 +348,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-level-5': {
-    title: 'WorkKeys Applied Math Level 5 Practice Flashcards',
+    title: 'WorkKeys Math - Level 5',
     sets: [
       [
         {
@@ -387,7 +387,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-level-6': {
-    title: 'WorkKeys Applied Math Level 6 Practice Flashcards',
+    title: 'WorkKeys Math - Level 6',
     sets: [
       [
         {
@@ -434,7 +434,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-level-7': {
-    title: 'WorkKeys Applied Math Level 7 Practice Flashcards',
+    title: 'WorkKeys Math - Level 7',
     sets: [
       [
         {
@@ -490,7 +490,7 @@ export const warmUpFlashcards: Record<FlashcardTopic, FlashcardDeck> = {
     ],
   },
   'workkeys-test': {
-    title: 'WorkKeys Applied Math Practice Test Review Flashcards',
+    title: 'WorkKeys Math Practice Test Review',
     sets: [
       [
         { question: 'A $48 item is discounted by 15%. What is the sale price?', answer: '$40.80' },
