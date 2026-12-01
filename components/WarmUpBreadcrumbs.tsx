@@ -14,7 +14,7 @@ export default function WarmUpBreadcrumbs({
           <button
             type="button"
             onClick={onBackToWarmUps}
-            className="text-primary-600 hover:text-primary-700 focus-visible:ring-primary-500 font-medium focus-visible:ring-2 focus-visible:outline-none dark:text-primary-400"
+            className="text-primary-600 hover:text-primary-700 focus-visible:ring-primary-500 dark:text-primary-400 font-medium focus-visible:ring-2 focus-visible:outline-none"
           >
             Warm-Ups
           </button>
