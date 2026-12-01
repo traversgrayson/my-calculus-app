@@ -13,45 +13,151 @@ type Resource = {
   tags: string[]
 }
 
+type WorkKeysSubjectId =
+  | 'workkeys-applied-math'
+  | 'workkeys-documents'
+  | 'workkeys-graphic-literacy'
+
 type WorkKeysOption = {
   title: string
   description: string
-  topic: FlashcardTopic
+  topic?: FlashcardTopic
+  sourceUrl?: string
 }
 
-const workKeysOptions: WorkKeysOption[] = [
+type WorkKeysSubject = {
+  id: WorkKeysSubjectId
+  title: string
+  description: string
+  options: WorkKeysOption[]
+}
+
+const workKeysSubjects: WorkKeysSubject[] = [
   {
-    title: 'Level 3',
-    description: 'Basic arithmetic, fractions and decimals, money, prices, and change.',
-    topic: 'workkeys-level-3',
-  },
-  {
-    title: 'Level 4',
+    id: 'workkeys-applied-math',
+    title: 'WorkKeys Applied Math',
     description:
-      'Averages, ratios, proportions, fraction and decimal operations, and mixed numbers.',
-    topic: 'workkeys-level-4',
+      'Practice workplace calculations, from basic number skills through multi-step problems.',
+    options: [
+      {
+        title: 'Level 3',
+        description: 'Basic arithmetic, fractions and decimals, money, prices, and change.',
+        topic: 'workkeys-level-3',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-3/',
+      },
+      {
+        title: 'Level 4',
+        description:
+          'Averages, ratios, proportions, fraction and decimal operations, and mixed numbers.',
+        topic: 'workkeys-level-4',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-4/',
+      },
+      {
+        title: 'Level 5',
+        description: 'Best value, unit conversions, mixed units, and multi-step calculations.',
+        topic: 'workkeys-level-5',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-5/',
+      },
+      {
+        title: 'Level 6',
+        description: 'Unit conversions, rates, and multi-step area problems.',
+        topic: 'workkeys-level-6',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-6/',
+      },
+      {
+        title: 'Level 7',
+        description: 'Volume, ratios, and fractional proportions with multiple steps.',
+        topic: 'workkeys-level-7',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-7/',
+      },
+      {
+        title: 'Supplied Practice Test Review',
+        description: 'Four sets of 10 original review cards based on the provided practice test.',
+        topic: 'workkeys-test',
+      },
+    ],
   },
   {
-    title: 'Level 5',
-    description: 'Best value, unit conversions, mixed units, and multi-step calculations.',
-    topic: 'workkeys-level-5',
+    id: 'workkeys-documents',
+    title: 'Workplace Documents',
+    description:
+      'Read workplace notices, procedures, policies, and agreements to answer questions.',
+    options: [
+      {
+        title: 'Level 3',
+        description: 'Find directly stated information in short workplace documents.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-3/',
+      },
+      {
+        title: 'Level 4',
+        description:
+          'Follow ordered steps, respond to conditions, and infer word meanings from context.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-4/',
+      },
+      {
+        title: 'Level 5',
+        description:
+          'Use details from longer passages and apply information to similar situations.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-5/',
+      },
+      {
+        title: 'Level 6',
+        description: 'Interpret complex policies and infer implied requirements.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-6/',
+      },
+      {
+        title: 'Level 7',
+        description: 'Apply principles inferred from complex documents to new situations.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-7/',
+      },
+    ],
   },
   {
-    title: 'Level 6',
-    description: 'Unit conversions, rates, and multi-step area problems.',
-    topic: 'workkeys-level-6',
-  },
-  {
-    title: 'Level 7',
-    description: 'Volume, ratios, and fractional proportions with multiple steps.',
-    topic: 'workkeys-level-7',
-  },
-  {
-    title: 'Supplied Practice Test Review',
-    description: 'Four sets of 10 original review cards based on the provided practice test.',
-    topic: 'workkeys-test',
+    id: 'workkeys-graphic-literacy',
+    title: 'Graphic Literacy',
+    description: 'Interpret charts, diagrams, tables, schedules, and other workplace graphics.',
+    options: [
+      {
+        title: 'Level 3',
+        description: 'Read basic values from tables, diagrams, flowcharts, and graphs.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-3/',
+      },
+      {
+        title: 'Level 4',
+        description: 'Compare data, follow multi-step graphics, and identify trends.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-4/',
+      },
+      {
+        title: 'Level 5',
+        description: 'Interpret dense graphics with multiple variables and less familiar formats.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-5/',
+      },
+      {
+        title: 'Level 6',
+        description: 'Combine information across detailed charts, tables, and diagrams.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-6/',
+      },
+      {
+        title: 'Level 7',
+        description: 'Analyze complex graphics, infer trends, and justify decisions.',
+        sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-7/',
+      },
+    ],
   },
 ]
+
+type SelectedFlashcardTopic = FlashcardTopic | WorkKeysSubjectId | 'workkeys' | null
+
+function getWorkKeysSubject(topic: FlashcardTopic): WorkKeysSubjectId | null {
+  if (topic.startsWith('workkeys-documents-')) return 'workkeys-documents'
+  if (topic.startsWith('workkeys-graphic-literacy-')) return 'workkeys-graphic-literacy'
+  if (topic.startsWith('workkeys-')) return 'workkeys-applied-math'
+  return null
+}
+
+function isFlashcardTopic(topic: SelectedFlashcardTopic): topic is FlashcardTopic {
+  return topic !== null && topic !== 'workkeys' && !workKeysSubjects.some(({ id }) => id === topic)
+}
 
 const lessons: Resource[] = [
   {
@@ -83,12 +189,12 @@ const printableWarmUps: Resource[] = [
   },
 ]
 
-function WorkKeysLevelPicker({
+function WorkKeysSubjectPicker({
   onBack,
-  onSelectTopic,
+  onSelectSubject,
 }: {
   onBack: () => void
-  onSelectTopic: (topic: FlashcardTopic) => void
+  onSelectSubject: (subject: WorkKeysSubjectId) => void
 }) {
   return (
     <div>
@@ -101,18 +207,19 @@ function WorkKeysLevelPicker({
       </button>
       <div className="mt-5">
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-          WorkKeys Math
+          WorkKeys Practice
         </h2>
         <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Choose a level to practice or review problems based on your supplied practice test.
+          Choose a subject to open its practice quizzes. Applied Math also includes flashcard sets
+          and a review of your supplied test.
         </p>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        {workKeysOptions.map(({ title, description, topic }) => (
+        {workKeysSubjects.map(({ id, title, description }) => (
           <button
-            key={topic}
+            key={id}
             type="button"
-            onClick={() => onSelectTopic(topic)}
+            onClick={() => onSelectSubject(id)}
             className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:hover:bg-gray-900"
           >
             <span className="block font-semibold text-gray-900 dark:text-gray-100">{title}</span>
@@ -120,6 +227,69 @@ function WorkKeysLevelPicker({
               {description}
             </span>
           </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function WorkKeysLevelPicker({
+  subject,
+  onBack,
+  onSelectTopic,
+}: {
+  subject: WorkKeysSubject
+  onBack: () => void
+  onSelectTopic: (topic: FlashcardTopic) => void
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="text-primary-600 hover:text-primary-700 focus-visible:ring-primary-500 dark:text-primary-400 font-medium focus-visible:ring-2 focus-visible:outline-none"
+      >
+        &larr; All WorkKeys sections
+      </button>
+      <div className="mt-5">
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+          {subject.title}
+        </h2>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
+          Choose a level to open the source quiz
+          {subject.id === 'workkeys-applied-math' ? ' or practice with flashcards' : ''}.
+        </p>
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {subject.options.map(({ title, description, topic, sourceUrl }) => (
+          <div
+            key={topic ?? sourceUrl}
+            className="rounded-lg border border-gray-200 p-5 dark:border-gray-700"
+          >
+            <h3 className="font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
+            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{description}</p>
+            <div className="mt-4 flex flex-wrap gap-4">
+              {topic && (
+                <button
+                  type="button"
+                  onClick={() => onSelectTopic(topic)}
+                  className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+                >
+                  Practice flashcards
+                </button>
+              )}
+              {sourceUrl && (
+                <a
+                  href={sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
+                >
+                  Open source quiz
+                </a>
+              )}
+            </div>
+          </div>
         ))}
       </div>
     </div>
@@ -176,9 +346,11 @@ function ResourceList({ resources, basePath }: { resources: Resource[]; basePath
 
 export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
   const [activeTab, setActiveTab] = useState<ResourceTab>('lessons')
-  const [selectedFlashcardTopic, setSelectedFlashcardTopic] = useState<
-    FlashcardTopic | 'workkeys' | null
-  >(null)
+  const [selectedFlashcardTopic, setSelectedFlashcardTopic] = useState<SelectedFlashcardTopic>(null)
+  const selectedWorkKeysSubject =
+    typeof selectedFlashcardTopic === 'string'
+      ? workKeysSubjects.find(({ id }) => id === selectedFlashcardTopic)
+      : undefined
 
   return (
     <div className="pt-6">
@@ -246,23 +418,24 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         className="py-8"
       >
         {selectedFlashcardTopic === 'workkeys' ? (
-          <WorkKeysLevelPicker
+          <WorkKeysSubjectPicker
             onBack={() => setSelectedFlashcardTopic(null)}
+            onSelectSubject={setSelectedFlashcardTopic}
+          />
+        ) : selectedWorkKeysSubject ? (
+          <WorkKeysLevelPicker
+            subject={selectedWorkKeysSubject}
+            onBack={() => setSelectedFlashcardTopic('workkeys')}
             onSelectTopic={setSelectedFlashcardTopic}
           />
-        ) : selectedFlashcardTopic ? (
+        ) : isFlashcardTopic(selectedFlashcardTopic) ? (
           <WarmUpFlashcards
             topic={selectedFlashcardTopic}
-            onBack={() =>
-              setSelectedFlashcardTopic(
-                selectedFlashcardTopic.startsWith('workkeys-') ? 'workkeys' : null
-              )
-            }
-            backLabel={
-              selectedFlashcardTopic.startsWith('workkeys-')
-                ? 'All WorkKeys options'
-                : 'All warm-ups'
-            }
+            onBack={() => {
+              const parent = getWorkKeysSubject(selectedFlashcardTopic)
+              setSelectedFlashcardTopic(parent ?? null)
+            }}
+            backLabel={getWorkKeysSubject(selectedFlashcardTopic) ? 'All levels' : 'All warm-ups'}
           />
         ) : (
           <>
@@ -292,7 +465,7 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                 onClick={() => setSelectedFlashcardTopic('workkeys')}
                 className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
               >
-                WorkKeys Math
+                WorkKeys Practice
               </button>
             </div>
             <div className="mt-10 border-t border-gray-200 pt-8 dark:border-gray-700">
