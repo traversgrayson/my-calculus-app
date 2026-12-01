@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import WarmUpFlashcards from './WarmUpFlashcards'
 import WarmUpBreadcrumbs from './WarmUpBreadcrumbs'
+import NcccReferenceSheets from './NcccReferenceSheets'
 import type { FlashcardTopic } from './WarmUpFlashcardData'
 
-type ResourceTab = 'lessons' | 'warm-ups'
+type ResourceTab = 'lessons' | 'warm-ups' | 'reference-sheets'
 
 type Resource = {
   title: string
@@ -394,6 +395,21 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         >
           Warm-Ups
         </button>
+        <button
+          id="nccc-reference-sheets-tab"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'reference-sheets'}
+          aria-controls="nccc-reference-sheets-panel"
+          onClick={() => setActiveTab('reference-sheets')}
+          className={`focus-visible:ring-primary-500 rounded-t-md px-4 py-2 font-medium focus-visible:ring-2 focus-visible:outline-none ${
+            activeTab === 'reference-sheets'
+              ? 'border-primary-500 text-primary-600 dark:text-primary-400 border-b-2'
+              : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
+          }`}
+        >
+          Reference Sheets
+        </button>
       </div>
 
       <section
@@ -488,6 +504,16 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
             </div>
           </>
         )}
+      </section>
+      <section
+        id="nccc-reference-sheets-panel"
+        role="tabpanel"
+        aria-labelledby="nccc-reference-sheets-tab"
+        tabIndex={0}
+        hidden={activeTab !== 'reference-sheets'}
+        className="py-8"
+      >
+        <NcccReferenceSheets />
       </section>
     </div>
   )
