@@ -13,6 +13,46 @@ type Resource = {
   tags: string[]
 }
 
+type WorkKeysOption = {
+  title: string
+  description: string
+  topic: FlashcardTopic
+}
+
+const workKeysOptions: WorkKeysOption[] = [
+  {
+    title: 'Level 3',
+    description: 'Basic arithmetic, fractions and decimals, money, prices, and change.',
+    topic: 'workkeys-level-3',
+  },
+  {
+    title: 'Level 4',
+    description:
+      'Averages, ratios, proportions, fraction and decimal operations, and mixed numbers.',
+    topic: 'workkeys-level-4',
+  },
+  {
+    title: 'Level 5',
+    description: 'Best value, unit conversions, mixed units, and multi-step calculations.',
+    topic: 'workkeys-level-5',
+  },
+  {
+    title: 'Level 6',
+    description: 'Unit conversions, rates, and multi-step area problems.',
+    topic: 'workkeys-level-6',
+  },
+  {
+    title: 'Level 7',
+    description: 'Volume, ratios, and fractional proportions with multiple steps.',
+    topic: 'workkeys-level-7',
+  },
+  {
+    title: 'Supplied Practice Test Review',
+    description: 'Four sets of 10 original review cards based on the provided practice test.',
+    topic: 'workkeys-test',
+  },
+]
+
 const lessons: Resource[] = [
   {
     title: 'Fraction Skills Lesson',
@@ -42,6 +82,49 @@ const printableWarmUps: Resource[] = [
     tags: ['Fractions/Decimals/Percents'],
   },
 ]
+
+function WorkKeysLevelPicker({
+  onBack,
+  onSelectTopic,
+}: {
+  onBack: () => void
+  onSelectTopic: (topic: FlashcardTopic) => void
+}) {
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="text-primary-600 hover:text-primary-700 focus-visible:ring-primary-500 dark:text-primary-400 font-medium focus-visible:ring-2 focus-visible:outline-none"
+      >
+        &larr; All warm-ups
+      </button>
+      <div className="mt-5">
+        <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+          WorkKeys Math
+        </h2>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
+          Choose a level to practice or review problems based on your supplied practice test.
+        </p>
+      </div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {workKeysOptions.map(({ title, description, topic }) => (
+          <button
+            key={topic}
+            type="button"
+            onClick={() => onSelectTopic(topic)}
+            className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:hover:bg-gray-900"
+          >
+            <span className="block font-semibold text-gray-900 dark:text-gray-100">{title}</span>
+            <span className="mt-2 block text-sm font-normal text-gray-600 dark:text-gray-400">
+              {description}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function ResourceList({ resources, basePath }: { resources: Resource[]; basePath: string }) {
   return (
@@ -93,7 +176,9 @@ function ResourceList({ resources, basePath }: { resources: Resource[]; basePath
 
 export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
   const [activeTab, setActiveTab] = useState<ResourceTab>('lessons')
-  const [selectedFlashcardTopic, setSelectedFlashcardTopic] = useState<FlashcardTopic | null>(null)
+  const [selectedFlashcardTopic, setSelectedFlashcardTopic] = useState<
+    FlashcardTopic | 'workkeys' | null
+  >(null)
 
   return (
     <div className="pt-6">
@@ -160,10 +245,24 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         hidden={activeTab !== 'warm-ups'}
         className="py-8"
       >
-        {selectedFlashcardTopic ? (
+        {selectedFlashcardTopic === 'workkeys' ? (
+          <WorkKeysLevelPicker
+            onBack={() => setSelectedFlashcardTopic(null)}
+            onSelectTopic={setSelectedFlashcardTopic}
+          />
+        ) : selectedFlashcardTopic ? (
           <WarmUpFlashcards
             topic={selectedFlashcardTopic}
-            onBack={() => setSelectedFlashcardTopic(null)}
+            onBack={() =>
+              setSelectedFlashcardTopic(
+                selectedFlashcardTopic.startsWith('workkeys-') ? 'workkeys' : null
+              )
+            }
+            backLabel={
+              selectedFlashcardTopic.startsWith('workkeys-')
+                ? 'All WorkKeys options'
+                : 'All warm-ups'
+            }
           />
         ) : (
           <>
@@ -187,6 +286,13 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                 className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
               >
                 Multiplication and Long Division
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedFlashcardTopic('workkeys')}
+                className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
+              >
+                WorkKeys Math
               </button>
             </div>
             <div className="mt-10 border-t border-gray-200 pt-8 dark:border-gray-700">

@@ -6,9 +6,11 @@ import { warmUpFlashcards, type FlashcardTopic } from './WarmUpFlashcardData'
 export default function WarmUpFlashcards({
   topic,
   onBack,
+  backLabel = 'All warm-ups',
 }: {
   topic: FlashcardTopic
   onBack: () => void
+  backLabel?: string
 }) {
   const { title, sets } = warmUpFlashcards[topic]
   const [currentSetIndex, setCurrentSetIndex] = useState(0)
@@ -34,7 +36,7 @@ export default function WarmUpFlashcards({
         onClick={onBack}
         className="text-primary-600 hover:text-primary-700 focus-visible:ring-primary-500 dark:text-primary-400 font-medium focus-visible:ring-2 focus-visible:outline-none"
       >
-        &larr; All warm-ups
+        &larr; {backLabel}
       </button>
       <div className="mt-5">
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
