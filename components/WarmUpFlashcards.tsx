@@ -2,13 +2,18 @@
 
 import { useState } from 'react'
 import { warmUpFlashcards, type FlashcardTopic } from './WarmUpFlashcardData'
+import WarmUpBreadcrumbs from './WarmUpBreadcrumbs'
 
 export default function WarmUpFlashcards({
   topic,
+  breadcrumbs = [],
+  onBackToWarmUps,
   onBack,
   backLabel = 'All warm-ups',
 }: {
   topic: FlashcardTopic
+  breadcrumbs?: string[]
+  onBackToWarmUps: () => void
   onBack: () => void
   backLabel?: string
 }) {
@@ -31,6 +36,10 @@ export default function WarmUpFlashcards({
 
   return (
     <div>
+      <WarmUpBreadcrumbs
+        items={[...breadcrumbs, title, `Set #${currentSetIndex + 1}`]}
+        onBackToWarmUps={onBackToWarmUps}
+      />
       <button
         type="button"
         onClick={onBack}
