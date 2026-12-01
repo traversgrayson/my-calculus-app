@@ -4,6 +4,7 @@ import { useState } from 'react'
 import WarmUpFlashcards from './WarmUpFlashcards'
 import WarmUpBreadcrumbs from './WarmUpBreadcrumbs'
 import NcccReferenceSheets from './NcccReferenceSheets'
+import ReferenceSheets from './ReferenceSheets'
 import type { FlashcardTopic } from './WarmUpFlashcardData'
 
 type ResourceTab = 'lessons' | 'warm-ups' | 'reference-sheets'
@@ -514,6 +515,7 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         className="py-8"
       >
         <NcccReferenceSheets />
+        <ReferenceSheets />
       </section>
     </div>
   )
