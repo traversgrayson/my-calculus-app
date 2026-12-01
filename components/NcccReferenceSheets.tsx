@@ -54,7 +54,8 @@ const arithmeticSheets: ReferenceSheet[] = [
       'Subtract, then bring down the next digit.',
       'Repeat until there are no digits left to bring down. The final remainder, if any, must be smaller than the divisor.',
     ],
-    example: '847 ÷ 7: 7 goes into 8 once (remainder 1); bring down 4 to make 14, which gives 2 (remainder 0); bring down 7, which gives 1. The quotient is 121.',
+    example:
+      '847 ÷ 7: 7 goes into 8 once (remainder 1); bring down 4 to make 14, which gives 2 (remainder 0); bring down 7, which gives 1. The quotient is 121.',
   },
   {
     title: 'Multiply by a two-digit number',
@@ -135,18 +136,14 @@ const geometrySheets: ReferenceSheet[] = [
 function SheetGroup({ title, sheets }: { title: string; sheets: ReferenceSheet[] }) {
   return (
     <section className="mt-8 first:mt-0">
-      <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-        {title}
-      </h3>
+      <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-gray-100">{title}</h3>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {sheets.map(({ title: sheetTitle, formula, steps, example }) => (
           <article
             key={sheetTitle}
             className="rounded-lg border border-gray-200 p-5 dark:border-gray-700"
           >
-            <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-              {sheetTitle}
-            </h4>
+            <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{sheetTitle}</h4>
             {formula && (
               <p className="mt-2 font-medium text-gray-700 dark:text-gray-300">
                 Formula: {formula}
