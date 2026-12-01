@@ -49,7 +49,8 @@ const fractionGuides: ReferenceGuide[] = [
   },
   {
     title: 'Divide fractions',
-    formula: 'Keep the first fraction, change division to multiplication, and flip the second fraction.',
+    formula:
+      'Keep the first fraction, change division to multiplication, and flip the second fraction.',
     example: '3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8 = 1 7/8',
     steps: [
       'Keep the first fraction as it is.',
@@ -76,7 +77,8 @@ const multiplicationGuide: ReferenceGuide = {
 const divisionGuide: ReferenceGuide = {
   title: 'Divide using long division',
   formula: 'Repeat: divide, multiply, subtract, bring down.',
-  example: '864 ÷ 24: 24 goes into 86 three times; bring down 4; 24 goes into 144 six times; quotient 36.',
+  example:
+    '864 ÷ 24: 24 goes into 86 three times; bring down 4; 24 goes into 144 six times; quotient 36.',
   steps: [
     'Write the dividend under the division bar and the divisor outside it. Start with the leftmost part of the dividend that is at least as large as the divisor.',
     'Divide that part by the divisor. Write the whole-number quotient digit above the last digit you used.',
@@ -198,9 +200,9 @@ export default function ReferenceSheets() {
   return (
     <div>
       <p className="text-gray-600 dark:text-gray-400">
-        For mixed numbers, change them to improper fractions before calculating. Denominators
-        cannot be zero. Follow each step in order, simplify fraction answers, and include the
-        correct units for measurement problems.
+        For mixed numbers, change them to improper fractions before calculating. Denominators cannot
+        be zero. Follow each step in order, simplify fraction answers, and include the correct units
+        for measurement problems.
       </p>
       <div>
         <GuideSection title="Fractions" guides={fractionGuides} />
