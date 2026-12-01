@@ -40,38 +40,38 @@ const workKeysSubjects: WorkKeysSubject[] = [
       'Practice workplace calculations, from basic number skills through multi-step problems.',
     options: [
       {
-        title: 'Level 3',
+        title: 'Applied Math Level 3 Practice',
         description: 'Basic arithmetic, fractions and decimals, money, prices, and change.',
         topic: 'workkeys-level-3',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-3/',
       },
       {
-        title: 'Level 4',
+        title: 'Applied Math Level 4 Practice',
         description:
           'Averages, ratios, proportions, fraction and decimal operations, and mixed numbers.',
         topic: 'workkeys-level-4',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-4/',
       },
       {
-        title: 'Level 5',
+        title: 'Applied Math Level 5 Practice',
         description: 'Best value, unit conversions, mixed units, and multi-step calculations.',
         topic: 'workkeys-level-5',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-5/',
       },
       {
-        title: 'Level 6',
+        title: 'Applied Math Level 6 Practice',
         description: 'Unit conversions, rates, and multi-step area problems.',
         topic: 'workkeys-level-6',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-6/',
       },
       {
-        title: 'Level 7',
+        title: 'Applied Math Level 7 Practice',
         description: 'Volume, ratios, and fractional proportions with multiple steps.',
         topic: 'workkeys-level-7',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/applied-math-level-7/',
       },
       {
-        title: 'Supplied Practice Test Review',
+        title: 'Applied Math Practice Test Review Flashcards',
         description: 'Four sets of 10 original review cards based on the provided practice test.',
         topic: 'workkeys-test',
       },
@@ -84,29 +84,29 @@ const workKeysSubjects: WorkKeysSubject[] = [
       'Read workplace notices, procedures, policies, and agreements to answer questions.',
     options: [
       {
-        title: 'Level 3',
+        title: 'Workplace Documents Level 3 Practice',
         description: 'Find directly stated information in short workplace documents.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-3/',
       },
       {
-        title: 'Level 4',
+        title: 'Workplace Documents Level 4 Practice',
         description:
           'Follow ordered steps, respond to conditions, and infer word meanings from context.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-4/',
       },
       {
-        title: 'Level 5',
+        title: 'Workplace Documents Level 5 Practice',
         description:
           'Use details from longer passages and apply information to similar situations.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-5/',
       },
       {
-        title: 'Level 6',
+        title: 'Workplace Documents Level 6 Practice',
         description: 'Interpret complex policies and infer implied requirements.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-6/',
       },
       {
-        title: 'Level 7',
+        title: 'Workplace Documents Level 7 Practice',
         description: 'Apply principles inferred from complex documents to new situations.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/workplace-documents-level-7/',
       },
@@ -118,27 +118,27 @@ const workKeysSubjects: WorkKeysSubject[] = [
     description: 'Interpret charts, diagrams, tables, schedules, and other workplace graphics.',
     options: [
       {
-        title: 'Level 3',
+        title: 'Graphic Literacy Level 3 Practice',
         description: 'Read basic values from tables, diagrams, flowcharts, and graphs.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-3/',
       },
       {
-        title: 'Level 4',
+        title: 'Graphic Literacy Level 4 Practice',
         description: 'Compare data, follow multi-step graphics, and identify trends.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-4/',
       },
       {
-        title: 'Level 5',
+        title: 'Graphic Literacy Level 5 Practice',
         description: 'Interpret dense graphics with multiple variables and less familiar formats.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-5/',
       },
       {
-        title: 'Level 6',
+        title: 'Graphic Literacy Level 6 Practice',
         description: 'Combine information across detailed charts, tables, and diagrams.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-6/',
       },
       {
-        title: 'Level 7',
+        title: 'Graphic Literacy Level 7 Practice',
         description: 'Analyze complex graphics, infer trends, and justify decisions.',
         sourceUrl: 'https://workkeyspracticetest.com/quizzes/graphic-literacy-level-7/',
       },
@@ -161,7 +161,7 @@ function isFlashcardTopic(topic: SelectedFlashcardTopic): topic is FlashcardTopi
 
 const lessons: Resource[] = [
   {
-    title: 'Fraction Skills Lesson',
+    title: 'Fraction Operations Lesson: Addition, Multiplication, and Division',
     fileName: 'fraction-skills.pdf',
     downloadName: 'fraction-skills-lesson.pdf',
     tags: ['Fractions', 'Multiplication & Division'],
@@ -170,19 +170,19 @@ const lessons: Resource[] = [
 
 const printableWarmUps: Resource[] = [
   {
-    title: 'Fractions/Decimals/Percents Warm-Up #1: Place Values',
+    title: 'Fractions, Decimals & Percents Warm-Up #1: Decimal Place Value and Percent Review',
     fileName: 'tst-place-values.pdf',
     downloadName: 'fractions-decimals-percents-warm-up-1-place-values.pdf',
     tags: ['Fractions/Decimals/Percents'],
   },
   {
-    title: 'Fractions/Decimals/Percents Warm-Up #2',
+    title: 'Fractions, Decimals & Percents Warm-Up #2',
     fileName: 'tst-math-warm-up-2.pdf',
     downloadName: 'fractions-decimals-percents-warm-up-2.pdf',
     tags: ['Fractions/Decimals/Percents'],
   },
   {
-    title: 'Fractions/Decimals/Percents Warm-Up #3',
+    title: 'Fractions, Decimals & Percents Warm-Up #3',
     fileName: 'tst-math-warm-up-3.pdf',
     downloadName: 'fractions-decimals-percents-warm-up-3.pdf',
     tags: ['Fractions/Decimals/Percents'],
@@ -207,7 +207,7 @@ function WorkKeysSubjectPicker({
       </button>
       <div className="mt-5">
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-          WorkKeys Practice
+          WorkKeys Skill Practice
         </h2>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -440,14 +440,14 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
                 onClick={() => setSelectedFlashcardTopic('fractions')}
                 className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
               >
-                Fractions, Decimals, Percents
+                Fractions, Decimals & Percents Warm-Up Practice
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedFlashcardTopic('multiplication')}
                 className="hover:border-primary-500 focus-visible:ring-primary-500 rounded-lg border border-gray-200 p-5 text-left font-semibold text-gray-900 transition-colors hover:bg-gray-50 focus-visible:ring-2 focus-visible:outline-none dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-900"
               >
-                Multiplication and Long Division
+                Multiplication & Long Division Warm-Up Practice
               </button>
               <button
                 type="button"
