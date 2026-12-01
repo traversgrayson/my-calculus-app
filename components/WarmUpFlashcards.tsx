@@ -42,9 +42,6 @@ export default function WarmUpFlashcards({
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
           {title}
         </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Think through the question, then reveal the answer. Each set has 10 numbered cards.
-        </p>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Flashcard sets">

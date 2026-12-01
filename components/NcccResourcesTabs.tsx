@@ -209,10 +209,6 @@ function WorkKeysSubjectPicker({
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
           WorkKeys Practice
         </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Choose a subject to open its practice quizzes. Applied Math also includes flashcard sets
-          and a review of your supplied test.
-        </p>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {workKeysSubjects.map(({ id, title, description }) => (
@@ -255,10 +251,6 @@ function WorkKeysLevelPicker({
         <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
           {subject.title}
         </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400">
-          Choose a level to open the source quiz
-          {subject.id === 'workkeys-applied-math' ? ' or practice with flashcards' : ''}.
-        </p>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         {subject.options.map(({ title, description, topic, sourceUrl }) => (
@@ -285,7 +277,7 @@ function WorkKeysLevelPicker({
                   rel="noopener noreferrer"
                   className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                 >
-                  Open source quiz
+                  Quiz
                 </a>
               )}
             </div>
@@ -442,9 +434,6 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
             <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
               Warm-Up Flashcards
             </h2>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">
-              Choose a topic to practice, or browse the printable warm-ups below.
-            </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <button
                 type="button"
