@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import WarmUpFlashcards from './WarmUpFlashcards'
+import WarmUpBreadcrumbs from './WarmUpBreadcrumbs'
 import type { FlashcardTopic } from './WarmUpFlashcardData'
 
 type ResourceTab = 'lessons' | 'warm-ups'
@@ -191,13 +192,16 @@ const printableWarmUps: Resource[] = [
 
 function WorkKeysSubjectPicker({
   onBack,
+  onBackToWarmUps,
   onSelectSubject,
 }: {
   onBack: () => void
+  onBackToWarmUps: () => void
   onSelectSubject: (subject: WorkKeysSubjectId) => void
 }) {
   return (
     <div>
+      <WarmUpBreadcrumbs items={['WorkKeys Practice']} onBackToWarmUps={onBackToWarmUps} />
       <button
         type="button"
         onClick={onBack}
@@ -232,14 +236,20 @@ function WorkKeysSubjectPicker({
 function WorkKeysLevelPicker({
   subject,
   onBack,
+  onBackToWarmUps,
   onSelectTopic,
 }: {
   subject: WorkKeysSubject
   onBack: () => void
+  onBackToWarmUps: () => void
   onSelectTopic: (topic: FlashcardTopic) => void
 }) {
   return (
     <div>
+      <WarmUpBreadcrumbs
+        items={['WorkKeys Practice', subject.title]}
+        onBackToWarmUps={onBackToWarmUps}
+      />
       <button
         type="button"
         onClick={onBack}
@@ -343,6 +353,9 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
     typeof selectedFlashcardTopic === 'string'
       ? workKeysSubjects.find(({ id }) => id === selectedFlashcardTopic)
       : undefined
+  const selectedFlashcardWorkKeysSubject = isFlashcardTopic(selectedFlashcardTopic)
+    ? workKeysSubjects.find(({ id }) => id === getWorkKeysSubject(selectedFlashcardTopic))
+    : undefined
 
   return (
     <div className="pt-6">
@@ -412,17 +425,25 @@ export default function NcccResourcesTabs({ basePath }: { basePath: string }) {
         {selectedFlashcardTopic === 'workkeys' ? (
           <WorkKeysSubjectPicker
             onBack={() => setSelectedFlashcardTopic(null)}
+            onBackToWarmUps={() => setSelectedFlashcardTopic(null)}
             onSelectSubject={setSelectedFlashcardTopic}
           />
         ) : selectedWorkKeysSubject ? (
           <WorkKeysLevelPicker
             subject={selectedWorkKeysSubject}
             onBack={() => setSelectedFlashcardTopic('workkeys')}
+            onBackToWarmUps={() => setSelectedFlashcardTopic(null)}
             onSelectTopic={setSelectedFlashcardTopic}
           />
         ) : isFlashcardTopic(selectedFlashcardTopic) ? (
           <WarmUpFlashcards
             topic={selectedFlashcardTopic}
+            breadcrumbs={
+              selectedFlashcardWorkKeysSubject
+                ? ['WorkKeys Practice', selectedFlashcardWorkKeysSubject.title]
+                : []
+            }
+            onBackToWarmUps={() => setSelectedFlashcardTopic(null)}
             onBack={() => {
               const parent = getWorkKeysSubject(selectedFlashcardTopic)
               setSelectedFlashcardTopic(parent ?? null)
